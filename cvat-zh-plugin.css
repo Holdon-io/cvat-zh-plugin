@@ -1,0 +1,317 @@
+.cvat-zh-plugin-root,
+.cvat-zh-plugin-root * {
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+
+.cvat-zh-plugin-root {
+  position: fixed;
+  right: -4px;
+  top: var(--cvat-zh-tab-top, calc(50vh - 44px));
+  transform: none;
+  z-index: 2147483647;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cvat-zh-plugin-root.cvat-zh-plugin-open {
+  right: 0;
+  top: 18px;
+  bottom: 18px;
+  transform: none;
+  align-items: flex-start;
+}
+
+.cvat-zh-plugin-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+}
+
+.cvat-zh-plugin-main-button {
+  border: 0;
+  border-radius: 12px 0 0 12px;
+  padding: 10px 7px;
+  min-width: 38px;
+  min-height: 88px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  background: #1677ff;
+  color: white;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.15;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  letter-spacing: 1px;
+  box-shadow: 0 8px 24px rgba(22, 119, 255, .35);
+}
+
+.cvat-zh-plugin-main-button:hover {
+  background: #0958d9;
+}
+
+.cvat-zh-plugin-main-button:active,
+.cvat-zh-plugin-main-button-dragging {
+  cursor: grabbing;
+}
+
+.cvat-zh-plugin-root[data-cvat-zh-drag-active="1"] {
+  transition: none;
+}
+
+.cvat-zh-plugin-panel {
+  display: none;
+  width: min(440px, calc(100vw - 58px));
+  max-height: calc(100vh - 36px);
+  overflow: auto;
+  margin: 0;
+  padding: 14px 16px 16px;
+  background: #fff;
+  border: 1px solid #dbeafe;
+  border-radius: 16px 0 0 16px;
+  box-shadow: 0 16px 48px rgba(15, 23, 42, .24);
+  line-height: 1.72;
+}
+
+.cvat-zh-plugin-root.cvat-zh-plugin-open .cvat-zh-plugin-panel {
+  display: block;
+}
+
+.cvat-zh-plugin-panel-header {
+  position: sticky;
+  top: -14px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: -14px -16px 10px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, .98);
+  border-bottom: 1px solid #eef2ff;
+}
+
+.cvat-zh-plugin-panel h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.cvat-zh-plugin-icon-button {
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  padding: 5px 10px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.cvat-zh-plugin-icon-button:hover {
+  background: #dbeafe;
+}
+
+.cvat-zh-plugin-panel h3 {
+  margin: 14px 0 6px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.cvat-zh-plugin-panel ol,
+.cvat-zh-plugin-panel ul {
+  margin: 6px 0;
+  padding-left: 22px;
+}
+
+.cvat-zh-plugin-tip {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-left: 4px solid #1677ff;
+  border-radius: 8px;
+  background: #eff6ff;
+}
+
+.cvat-zh-plugin-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.cvat-zh-plugin-small-button {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: #fff;
+  color: #111827;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.cvat-zh-plugin-small-button:hover {
+  background: #f3f4f6;
+}
+
+.cvat-zh-plugin-small-button.primary {
+  border-color: #1677ff;
+  background: #1677ff;
+  color: #fff;
+}
+
+.cvat-zh-plugin-kbd {
+  display: inline-block;
+  min-width: 22px;
+  margin: 0 2px;
+  padding: 0 5px;
+  border: 1px solid #d1d5db;
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: #f9fafb;
+  color: #111827;
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.cvat-zh-plugin-muted {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.cvat-zh-plugin-root pre {
+  white-space: pre-wrap;
+  margin: 8px 0 0;
+  padding: 10px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  color: #111827;
+  font-size: 12px;
+}
+
+.cvat-zh-plugin-nav-details {
+  margin: 10px 0 12px;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.cvat-zh-plugin-nav-details summary {
+  cursor: pointer;
+  padding: 8px 10px;
+  color: #1d4ed8;
+  font-size: 13px;
+  font-weight: 800;
+  user-select: none;
+}
+
+.cvat-zh-plugin-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 150px;
+  overflow: auto;
+  margin: 0;
+  padding: 8px;
+  background: rgba(255, 255, 255, .96);
+  border-top: 1px solid #e0ecff;
+}
+
+.cvat-zh-plugin-nav a {
+  display: inline-block;
+  padding: 4px 8px;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  color: #1d4ed8;
+  background: #eff6ff;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cvat-zh-plugin-section {
+  margin-top: 14px;
+  padding-top: 2px;
+}
+
+.cvat-zh-plugin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 12px;
+}
+
+.cvat-zh-plugin-table th,
+.cvat-zh-plugin-table td {
+  border: 1px solid #e5e7eb;
+  padding: 6px 7px;
+  vertical-align: top;
+}
+
+.cvat-zh-plugin-table th {
+  background: #f3f4f6;
+  font-weight: 800;
+}
+
+.cvat-zh-plugin-warning {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-left: 4px solid #f59e0b;
+  border-radius: 8px;
+  background: #fffbeb;
+  color: #78350f;
+}
+
+.cvat-zh-plugin-panel b {
+  color: #0f172a;
+}
+
+.cvat-zh-plugin-page-tip {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-left: 4px solid #10b981;
+  border-radius: 8px;
+  background: #ecfdf5;
+  color: #064e3b;
+  font-weight: 700;
+}
+
+
+.cvat-zh-plugin-section h3 {
+  scroll-margin-top: 80px;
+}
+
+.cvat-zh-plugin-table td:first-child {
+  font-weight: 700;
+}
+
+
+@media (max-width: 640px) {
+  .cvat-zh-plugin-root.cvat-zh-plugin-open {
+    top: 8px;
+    bottom: 8px;
+  }
+
+  .cvat-zh-plugin-panel {
+    width: calc(100vw - 48px);
+    max-height: calc(100vh - 16px);
+  }
+
+  .cvat-zh-plugin-main-button {
+    min-width: 34px;
+    padding: 8px 5px;
+    font-size: 12px;
+  }
+}
+
+.cvat-zh-plugin-page-tip:empty,
+.cvat-zh-plugin-page-tip[hidden] {
+  display: none !important;
+}
